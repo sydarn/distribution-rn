@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: (GPL-2.0)
-/*
- * Copyright (c) 2025 ROCKNIX (https://github.com/ROCKNIX)
- */
+// Copyright (c) 2025 ROCKNIX (https://github.com/ROCKNIX)
 
 /dts-v1/;
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/gpio-keys.h>
 #include <dt-bindings/input/linux-event-codes.h>
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/pinctrl/rockchip.h>
@@ -138,107 +137,93 @@
 		};
 	};
 
-	joypad: rocknix-singleadc-joypad {
-		compatible = "rocknix-singleadc-joypad";
-
-		joypad-name = "retrogame_joypad";
-		joypad-product = <0x1101>;
-		joypad-revision = <0x0100>;
-		joypad-vendor = <0x484B>;
-
-		status = "okay";
-
-		/* use miyoo serial instead of adc */
-		rocknix,use-miyoo-serial-joypad;
-
+	gpio_keys_control: gpio-keys-control {
+		compatible = "gpio-keys";
 		/* gpio pincontrol setup */
 		pinctrl-names = "default";
 		pinctrl-0 = <&btn_pins_ctrl>;
 
-		/* poll device interval (ms), adc read interval */
-		poll-interval = <10>;
-
-		sw1 {
+		button-up {
 		        gpios = <&gpio3 RK_PA3 GPIO_ACTIVE_LOW>;
 		        label = "GPIO DPAD-UP";
 		        linux,code = <BTN_DPAD_UP>;
 		};
-		sw2 {
+		button-down {
 		        gpios = <&gpio3 RK_PA4 GPIO_ACTIVE_LOW>;
 		        label = "GPIO DPAD-DOWN";
 		        linux,code = <BTN_DPAD_DOWN>;
 		};
-		sw3 {
+		button-left {
 		        gpios = <&gpio3 RK_PA5 GPIO_ACTIVE_LOW>;
 		        label = "GPIO DPAD-LEFT";
 		        linux,code = <BTN_DPAD_LEFT>;
 		};
-		sw4 {
+		button-right {
 		        gpios = <&gpio3 RK_PA6 GPIO_ACTIVE_LOW>;
 		        label = "GPIO DPAD-RIGHT";
 		        linux,code = <BTN_DPAD_RIGHT>;
 		};
-		sw5 {
+		button-b {
 		        gpios = <&gpio3 RK_PC2 GPIO_ACTIVE_LOW>;
-		        label = "GPIO KEY BTN-A";
+		        label = "GPIO KEY BTN-B";
 		        linux,code = <BTN_SOUTH>;
 		};
-		sw6 {
+		button-a {
 		        gpios = <&gpio3 RK_PC3 GPIO_ACTIVE_LOW>;
-		        label = "GPIO BTN-B";
+		        label = "GPIO BTN-A";
 		        linux,code = <BTN_EAST>;
 		};
-		sw7 {
+		button-x {
 		        gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN-X";
 		        linux,code = <BTN_NORTH>;
 		};
-		sw8 {
+		button-y {
 		        gpios = <&gpio3 RK_PC0 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN-Y";
 		        linux,code = <BTN_WEST>;
 		};
-		sw9 {
+		button-select {
 		        gpios = <&gpio3 RK_PB6 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_SELECT";
 		        linux,code = <BTN_SELECT>;
 		};
-		sw10 {
+		button-start {
 		        gpios = <&gpio3 RK_PB5 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_START";
 		        linux,code = <BTN_START>;
 		};
-		sw11 {
+		button-f {
 		        gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_F";
 		        linux,code = <BTN_MODE>;
 		};
-		sw12 {
+		button-tl {
 		        gpios = <&gpio3 RK_PB1 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_TL";
-		        linux,code = <BTN_TL>;
+		        linux,code = <BTN_THUMBL>;
 		};
-		sw13 {
+		button-tr {
 		        gpios = <&gpio3 RK_PB3 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_TR";
 		        linux,code = <BTN_TR>;
 		};
-		sw14 {
+		button-tl2 {
 		        gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_TL2";
 		        linux,code = <BTN_TL2>;
 		};
-		sw15 {
+		button-tr2 {
 		        gpios = <&gpio3 RK_PB4 GPIO_ACTIVE_LOW>;
 		        label = "GPIO BTN_TR2";
 		        linux,code = <BTN_TR2>;
 		};
-		sw16 {
+		button-thumbl {
 		        gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_HIGH>;
 		        label = "GPIO BTN_THUMBL";
 		        linux,code = <BTN_THUMBL>;
 		};
-		sw17 {
+		button-thumbr {
 		        gpios = <&gpio2 RK_PC0 GPIO_ACTIVE_HIGH>;
 		        label = "GPIO BTN_THUMBR";
 		        linux,code = <BTN_THUMBR>;
