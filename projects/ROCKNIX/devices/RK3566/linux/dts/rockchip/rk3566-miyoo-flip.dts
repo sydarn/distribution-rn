@@ -230,10 +230,20 @@
 		};
 	};
 
-	hall_sensor: hall-mh248 {
-		compatible = "hall-mh248";
-		irq-gpio = <&gpio0 RK_PC6 IRQ_TYPE_EDGE_BOTH>;
-		hall-active = <1>;
+	gpio_keys_hall: gpio-keys-hall {
+		compatible = "gpio-keys";
+		pinctrl-0 = <&hall_int_l>;
+		pinctrl-names = "default";
+
+		lid-switch {
+			gpios = <&gpio0 RK_PC6 GPIO_ACTIVE_HIGH>;
+			label = "LID";
+			linux,code = <SW_LID>;
+			linux,input-type = <EV_SW>;
+			debounce-interval = <0>;
+			wakeup-event-action = <EV_ACT_DEASSERTED>;
+			wakeup-source;
+		};
 	};
 
 	/* Channels reversed for both headphones and speakers. */
@@ -729,6 +739,13 @@
 };
 
 &pinctrl {
+	hall-sensor {
+		hall_int_l: hal-int-l {
+			rockchip,pins =
+				<0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+	};
+
 	gpio-control {
 		btn_pins_ctrl: btn-pins-ctrl {
 			rockchip,pins =
